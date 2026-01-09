@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sudha Rani Seeli — Product Designer</title>
+  <meta name="description" content="Product Designer specializing in wireframes and Airtable visualizations to translate product requirements into build-ready UX for engineering teams." />
+
+  <style>
+    :root{
+      --bg0:#030513;
+      --bg1:#060a18;
+
+      --text:#eef3ff;
+      --muted:#a9b7d6;
+
+      --line:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.07);
+      --glass2:rgba(255,255,255,.045);
+
+      /* Premium palette */
+      --a:#7aa9ff;    /* electric blue */
+      --b:#8ef0d6;    /* mint */
+      --c:#b88cff;    /* violet */
+      --d:#ff7ad9;    /* pink */
+      --e:#ffd56a;    /* warm gold */
+
+      --shadow: 0 26px 70px rgba(0,0,0,.62);
+      --shadow2: 0 16px 36px rgba(0,0,0,.42);
+      --radius: 22px;
+      --max: 1140px;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 12% 8%, rgba(122,169,255,.28), transparent 60%),
+        radial-gradient(1000px 700px at 88% 18%, rgba(184,140,255,.22), transparent 62%),
+        radial-gradient(900px 700px at 50% 92%, rgba(142,240,214,.14), transparent 62%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:28px 18px 96px;
+      position:relative;
+    }
+
+    /* ======= Premium 3D Background Orbs (Animated) ======= */
+    .orb{
+      position:absolute;
+      border-radius:999px;
+      opacity:.62;
+      pointer-events:none;
+      mix-blend-mode: screen;
+      filter: blur(0px);
+      transform: translateZ(0);
+      animation: floaty 10s ease-in-out infinite;
+    }
+    .orb.one{
+      width: 460px; height: 460px;
+      left: -160px; top: 120px;
+      background: radial-gradient(circle at 30% 30%, rgba(122,169,255,.75), rgba(122,169,255,0) 60%);
+      animation-duration: 12s;
+    }
+    .orb.two{
+      width: 560px; height: 560px;
+      right: -240px; top: 40px;
+      background: radial-gradient(circle at 35% 35%, rgba(184,140,255,.55), rgba(184,140,255,0) 62%);
+      animation-duration: 14s;
+      animation-delay: -2s;
+    }
+    .orb.three{
+      width: 520px; height: 520px;
+      left: 24%; bottom: -260px;
+      background: radial-gradient(circle at 45% 45%, rgba(142,240,214,.40), rgba(142,240,214,0) 62%);
+      animation-duration: 16s;
+      animation-delay: -5s;
+    }
+
+    /* subtle sparkle grid */
+    .grid-sheen{
+      position:absolute;
+      inset:-40px;
+      pointer-events:none;
+      opacity:.14;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 78px 78px;
+      mask-image: radial-gradient(600px 520px at 50% 12%, black 40%, transparent 70%);
+      transform: translateZ(0);
+    }
+
+    @keyframes floaty{
+      0%,100%{ transform: translate3d(0,0,0) }
+      50%{ transform: translate3d(0,-16px,0) }
+    }
+
+    /* ======= Top Bar ======= */
+    .nav{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(16px);
+      background: rgba(6,10,18,.60);
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .nav-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:850; letter-spacing:.2px;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: linear-gradient(120deg, var(--a), var(--b), var(--c));
+      box-shadow:
+        0 0 0 7px rgba(122,169,255,.14),
+        0 10px 22px rgba(0,0,0,.25);
+    }
+    .nav-actions{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      color:var(--muted); font-size:14px;
+    }
+
+    /* ======= Premium Buttons ======= */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      font-weight:720;
+      font-size:14px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      transform: translateZ(0);
+      transition: transform .18s ease, filter .18s ease, background .18s ease;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,.08);
+      transform: translateY(-1px);
+    }
+    .btn.primary{
+      border-color: rgba(122,169,255,.38);
+      background: linear-gradient(120deg, rgba(122,169,255,.32), rgba(142,240,214,.18), rgba(184,140,255,.18));
+    }
+    .btn.primary:hover{filter:brightness(1.08)}
+
+    /* ======= 3D Glass Card with Prismatic Border ======= */
+    .card{
+      position:relative;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--glass), var(--glass2));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      transform-style:preserve-3d;
+      will-change: transform;
+      backdrop-filter: blur(10px);
+    }
+
+    /* prismatic animated edge */
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: calc(var(--radius) + 2px);
+      background: conic-gradient(
+        from 180deg,
+        rgba(122,169,255,.35),
+        rgba(142,240,214,.28),
+        rgba(184,140,255,.28),
+        rgba(255,122,217,.22),
+        rgba(255,213,106,.18),
+        rgba(122,169,255,.35)
+      );
+      filter: blur(10px);
+      opacity:.55;
+      z-index:0;
+      animation: hueSpin 10s linear infinite;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(1200px 500px at 40% -10%, rgba(255,255,255,.14), transparent 55%),
+        radial-gradient(700px 300px at 90% 0%, rgba(142,240,214,.10), transparent 60%),
+        radial-gradient(700px 300px at 10% 10%, rgba(122,169,255,.10), transparent 60%);
+      opacity:.55;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    @keyframes hueSpin{
+      0%{ filter: blur(10px) hue-rotate(0deg); }
+      100%{ filter: blur(10px) hue-rotate(360deg); }
+    }
+
+    /* ensures content appears above effects */
+    .content{ position:relative; z-index:1; }
+
+    /* ======= Hero Layout ======= */
+    .hero{
+      padding:30px 0 16px;
+      display:grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .hero{grid-template-columns:1fr; padding-top:18px} }
+
+    .hero-left{padding:26px}
+    .role{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size:13px;
+    }
+    .role code{
+      font-family:var(--mono);
+      font-size:12px;
+      color: var(--b);
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(30px, 4.3vw, 48px);
+      line-height:1.06;
+      letter-spacing:-.7px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:16px;
+      max-width: 74ch;
+    }
+    .cta{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .mini{font-size:12px; color:var(--muted); margin-top:12px}
+
+    /* right side metrics */
+    .hero-right{padding:20px}
+    .grid{display:grid; gap:12px;}
+    .metric{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.40);
+    }
+    .metric .label{color:var(--muted); font-size:12px}
+    .metric .value{font-size:16px; font-weight:880; margin-top:6px; line-height:1.25}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{
+      font-size:12px;
+      color:var(--text);
+      padding:7px 10px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:999px;
+      background: rgba(255,255,255,.05);
+    }
+    .chip strong{color:var(--b); font-weight:900}
+
+    /* sections */
+    .section{margin-top:22px}
+    .section h2{margin:0 0 10px; font-size:18px; letter-spacing:.2px;}
+    .section p{margin:0; color:var(--muted)}
+    .divider{height:1px; background:rgba(255,255,255,.10); margin:18px 0}
+
+    /* project cards */
+    .case-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:12px;
+    }
+    @media (max-width: 1040px){ .case-grid{grid-template-columns:1fr} }
+
+    .case{
+      padding:16px;
+      min-height: 252px;
+      transition: transform .18s ease, filter .18s ease;
+      transform-style:preserve-3d;
+    }
+    .case:hover{
+      transform: translateY(-6px);
+      filter: brightness(1.06);
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.14);
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.18);
+    }
+    .case h3{margin:10px 0 8px; font-size:16px;}
+    .case ul{margin:0; padding-left:18px; color:var(--muted); font-size:13px;}
+    .case li{margin:6px 0}
+
+    /* two column panels */
+    .two{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      margin-top:12px;
+    }
+    @media (max-width: 920px){ .two{grid-template-columns:1fr} }
+
+    .panel{padding:18px}
+    .list{display:grid; gap:10px; margin-top:10px}
+    .item{
+      padding:12px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      background: rgba(255,255,255,.045);
+      box-shadow: 0 10px 26px rgba(0,0,0,.34);
+    }
+    .item .top{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .item .title{font-weight:860}
+    .item .meta{color:var(--muted); font-size:12px}
+    .item p{margin:8px 0 0; color:var(--muted); font-size:13px}
+
+    /* contact */
+    .contact-card{padding:18px}
+
+    /* toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      transform: translateX(-50%);
+      bottom:18px;
+      background: rgba(16,22,38,.92);
+      border:1px solid rgba(255,255,255,.14);
+      padding:10px 12px;
+      border-radius:12px;
+      color:var(--text);
+      font-size:13px;
+      display:none;
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(10px);
+      z-index:100;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .orb{animation:none !important;}
+      .card, .case { transition:none !important; }
+      .card::before{animation:none !important;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Sudha Rani Seeli</span>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#airtable">Airtable</a>
+        <a class="btn" href="#skills">Skills</a>
+        <a class="btn" href="#contact">Contact</a>
+        <button class="btn primary" id="copyEmailBtn" type="button">Copy Email</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="grid-sheen"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card hero-left" data-tilt>
+        <div class="content">
+          <div class="role">
+            <span>Product Designer</span>
+            <span>•</span>
+            <code>Wireframes • UX Flows • Airtable Interfaces</code>
+          </div>
+
+          <h1>Designing requirements-first experiences engineers can build with confidence.</h1>
+          <p class="sub">
+            I translate product requirements into <strong>clear wireframes</strong>, <strong>structured flows</strong>,
+            and <strong>Airtable visualizations</strong> that make priorities, timelines, and dependencies easy to understand.
+            My focus is practical UX: consistent components, complete UI states, and build-ready clarity.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="#airtable">Airtable Expertise</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+
+          <div class="mini">
+            Tools: Figma • Airtable (Interfaces, Views, Linked Records, Rollups) • FigJam • Jira/Confluence • Miro
+          </div>
+        </div>
+      </div>
+
+      <!-- CORE STRENGTH -->
+      <aside class="card hero-right" data-tilt>
+        <div class="content grid">
+          <div class="metric">
+            <div class="label">Core Strength</div>
+            <div class="value">Wireframes with complete build context: flows, states, rules, and acceptance criteria.</div>
+            <div class="chips">
+              <span class="chip"><strong>Wireframing</strong></span>
+              <span class="chip">User journeys</span>
+              <span class="chip">Information architecture</span>
+              <span class="chip">Empty/error/loading states</span>
+              <span class="chip">Edge cases</span>
+              <span class="chip">UX writing</span>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="label">Product → Engineering Handoff</div>
+            <div class="value">Clear screens engineers can implement without guesswork.</div>
+            <div class="chips">
+              <span class="chip">Interaction notes</span>
+              <span class="chip">Component mapping</span>
+              <span class="chip">Field logic</span>
+              <span class="chip">Acceptance criteria</span>
+              <span class="chip">Jira-ready specs</span>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="label">Airtable Visualization</div>
+            <div class="value">Interfaces that make status, priority, timelines, and dependencies obvious.</div>
+            <div class="chips">
+              <span class="chip"><strong>Interfaces</strong></span>
+              <span class="chip">Timeline</span>
+              <span class="chip">Kanban</span>
+              <span class="chip">Role-based views</span>
+              <span class="chip">Linked records</span>
+              <span class="chip">Rollups</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Best Projects</h2>
+      <p>High-impact work focused on wireframes, requirement clarity, and Airtable visualization.</p>
+
+      <div class="case-grid">
+        <article class="card case" data-tilt>
+          <div class="content">
+            <span class="badge">End-to-End Workflow • Wireframes • Build Context</span>
+            <h3>Roadmap Intake → Prioritization Experience</h3>
+            <ul>
+              <li>Designed the intake workflow with required fields, validation rules, and status gates.</li>
+              <li>Created screens for create/edit flows, permissions, and dependency linking.</li>
+              <li>Defined UI state behavior and acceptance criteria to reduce dev ambiguity.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card case" data-tilt>
+          <div class="content">
+            <span class="badge">Airtable Interfaces • Visualization • Decision Support</span>
+            <h3>Roadmap Interface Dashboard</h3>
+            <ul>
+              <li>Built Interfaces for roadmap visibility: timeline, execution board, and detail pages.</li>
+              <li>Designed filters by team, quarter, priority, and risk for quick decisions.</li>
+              <li>Used structured fields and rollups so visuals stay consistent as data scales.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card case" data-tilt>
+          <div class="content">
+            <span class="badge">Complex Flows • Dependencies • Readiness</span>
+            <h3>Dependency Mapping & Release Readiness</h3>
+            <ul>
+              <li>Connected epics, features, and releases with dependency + blocker visibility.</li>
+              <li>Defined logic for missing ownership, invalid dates, and blocked dependencies.</li>
+              <li>Created readiness indicators to highlight risk items before release cutoffs.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="case-grid" style="margin-top:14px;">
+        <article class="card case" data-tilt>
+          <div class="content">
+            <span class="badge">Consistency • System Thinking</span>
+            <h3>Wireframe Annotation & Spec Kit</h3>
+            <ul>
+              <li>Standardized templates: components, layout rules, and annotation patterns.</li>
+              <li>Created a repeatable method for capturing edge cases and acceptance criteria.</li>
+              <li>Improved handoffs by embedding decision logic directly into the wireframes.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card case" data-tilt>
+          <div class="content">
+            <span class="badge">Maintainability • Scale</span>
+            <h3>Scalable Airtable Model for Product Ops</h3>
+            <ul>
+              <li>Designed linked records: themes ↔ epics ↔ features ↔ releases ↔ owners.</li>
+              <li>Defined consistent fields (status, priority, impact, risk) powering dashboards.</li>
+              <li>Implemented rollups for progress %, blocked counts, and delivery health.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card case" data-tilt>
+          <div class="content">
+            <span class="badge">Fast Iteration • Clarity</span>
+            <h3>Rapid Wireframing Sprint</h3>
+            <ul>
+              <li>Turned ambiguous requirements into clear flows and screens in short cycles.</li>
+              <li>Refined layouts quickly based on stakeholder feedback without scope creep.</li>
+              <li>Delivered consistent, build-ready wireframes aligned to engineering constraints.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- AIRTABLE -->
+    <section id="airtable" class="section">
+      <h2>Airtable Visualization Skills</h2>
+      <p>Practical Airtable capabilities used to visualize roadmaps and operational workflows.</p>
+
+      <div class="two">
+        <div class="card panel" data-tilt>
+          <div class="content">
+            <h2 style="margin:0 0 6px;">Interfaces & Views</h2>
+            <div class="list">
+              <div class="item">
+                <div class="top">
+                  <div class="title">Timeline / Release Planning</div>
+                  <div class="meta">milestones • delivery windows • date ranges</div>
+                </div>
+                <p>Visualizes planned work across time with clear ownership and status.</p>
+              </div>
+
+              <div class="item">
+                <div class="top">
+                  <div class="title">Kanban Execution Board</div>
+                  <div class="meta">intake → build → review → done</div>
+                </div>
+                <p>Workflow tracking with priority, risk, and blockers visible.</p>
+              </div>
+
+              <div class="item">
+                <div class="top">
+                  <div class="title">Drill-Down Record Pages</div>
+                  <div class="meta">full context • notes • dependencies</div>
+                </div>
+                <p>One place to view requirements, linked records, and delivery status.</p>
+              </div>
+
+              <div class="item">
+                <div class="top">
+                  <div class="title">Role-Based Views</div>
+                  <div class="meta">leadership • PM • engineering</div>
+                </div>
+                <p>Filtered experiences so each group sees what matters most.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card panel" data-tilt>
+          <div class="content">
+            <h2 style="margin:0 0 6px;">Base Design & Data Logic</h2>
+            <div class="list">
+              <div class="item">
+                <div class="top">
+                  <div class="title">Linked Records Architecture</div>
+                  <div class="meta">themes ↔ epics ↔ features ↔ releases</div>
+                </div>
+                <p>Keeps relationships clean and dependency views reliable.</p>
+              </div>
+
+              <div class="item">
+                <div class="top">
+                  <div class="title">Field Standards</div>
+                  <div class="meta">priority • impact • status • risk • owner</div>
+                </div>
+                <p>Ensures consistent filtering, reporting, and interface behavior.</p>
+              </div>
+
+              <div class="item">
+                <div class="top">
+                  <div class="title">Rollups & Health Signals</div>
+                  <div class="meta">progress % • blocked count • readiness</div>
+                </div>
+                <p>Shows delivery health automatically without manual tracking.</p>
+              </div>
+
+              <div class="item">
+                <div class="top">
+                  <div class="title">Validation Rules</div>
+                  <div class="meta">required fields • status gates</div>
+                </div>
+                <p>Prevents incomplete items from moving forward without requirements.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2>Design Skills</h2>
+      <p>Skills aligned to wireframing, requirement clarity, and Airtable visualization.</p>
+
+      <div class="case-grid">
+        <article class="card case" style="min-height:auto" data-tilt>
+          <div class="content">
+            <span class="badge">UX & Interaction</span>
+            <ul>
+              <li>Wireframing and screen structuring</li>
+              <li>User flows & journey mapping</li>
+              <li>State design (empty/error/loading)</li>
+              <li>Edge case identification</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card case" style="min-height:auto" data-tilt>
+          <div class="content">
+            <span class="badge">Product Communication</span>
+            <ul>
+              <li>Requirement translation (PRD → screens)</li>
+              <li>Annotations + interaction notes</li>
+              <li>Acceptance criteria & UX specs</li>
+              <li>Stakeholder alignment</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card case" style="min-height:auto" data-tilt>
+          <div class="content">
+            <span class="badge">Airtable</span>
+            <ul>
+              <li>Interfaces, dashboards, and views</li>
+              <li>Linked-record data modeling</li>
+              <li>Rollups and progress indicators</li>
+              <li>Role-based filtering experiences</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+
+      <div class="card contact-card" data-tilt>
+        <div class="content">
+          <p style="margin:0;font-size:16px;">
+            <strong>Name:</strong> Sudha Rani Seeli
+          </p>
+
+          <p style="margin:12px 0 0;font-size:16px;">
+            <strong>Email:</strong>
+            <a href="mailto:seelisudharani.20@gmail.com">seelisudharani.20@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    // Copy email
+    (function () {
+      const email = "seelisudharani.20@gmail.com";
+      const btn = document.getElementById("copyEmailBtn");
+      const toast = document.getElementById("toast");
+
+      function showToast(text){
+        toast.textContent = text;
+        toast.style.display = "block";
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => toast.style.display = "none", 1400);
+      }
+
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast("Email copied!");
+        } catch (e) {
+          const t = document.createElement("textarea");
+          t.value = email;
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          document.body.removeChild(t);
+          showToast("Email copied!");
+        }
+      });
+    })();
+
+    // Premium 3D tilt on hover (cards)
+    (function () {
+      const cards = document.querySelectorAll("[data-tilt]");
+      const maxTilt = 10;   // degrees
+      const scale = 1.02;
+
+      function handleMove(e, el){
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+
+        const tiltX = (maxTilt/2 - y * maxTilt).toFixed(2);
+        const tiltY = (x * maxTilt - maxTilt/2).toFixed(2);
+
+        el.style.transform = `perspective(950px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${scale})`;
+      }
+
+      function reset(el){
+        el.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) scale(1)";
+      }
+
+      cards.forEach(el => {
+        el.addEventListener("mousemove", (e) => handleMove(e, el));
+        el.addEventListener("mouseleave", () => reset(el));
+      });
+    })();
+  </script>
+</body>
+</html>
